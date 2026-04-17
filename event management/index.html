@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusFlow — Event Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <h1>CampusFlow</h1>
+    <span>Event Management</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Overview</div>
+    <div class="nav-item active" onclick="showPage('dashboard', this)">
+      <span class="nav-icon">⬛</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="showPage('events', this)">
+      <span class="nav-icon">📅</span> All Events
+    </div>
+    <div class="nav-item" onclick="showPage('calendar', this)">
+      <span class="nav-icon">🗓</span> Calendar
+    </div>
+
+    <div class="nav-section">Management</div>
+    <div class="nav-item" onclick="showPage('create', this)">
+      <span class="nav-icon">✚</span> Create Event
+    </div>
+    <div class="nav-item" onclick="showPage('registrations', this)">
+      <span class="nav-icon">👥</span> Registrations
+    </div>
+    <div class="nav-item" onclick="showPage('venues', this)">
+      <span class="nav-icon">🏛</span> Venues
+    </div>
+
+    <div class="nav-section">Admin</div>
+    <div class="nav-item" onclick="showPage('users', this)">
+      <span class="nav-icon">🔑</span> Users & Roles
+    </div>
+    <div class="nav-item" onclick="showPage('reports', this)">
+      <span class="nav-icon">📊</span> Reports
+    </div>
+    <div class="nav-item" onclick="showPage('settings', this)">
+      <span class="nav-icon">⚙</span> Settings
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    Vidyarthi University · 2025
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-title" id="page-title">Dashboard</div>
+    <div class="topbar-search">🔍 &nbsp;Search events, venues…</div>
+    <div class="topbar-actions">
+      <div class="icon-wrap">
+        <span style="font-size:18px;cursor:pointer">🔔</span>
+        <div class="notif-badge">3</div>
+      </div>
+      <div class="avatar" title="Admin User">AU</div>
+    </div>
+  </div>
+
+  <!-- ════════ DASHBOARD PAGE ════════ -->
+  <div class="page active content" id="page-dashboard">
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card red">
+        <div class="stat-label">Total Events</div>
+        <div class="stat-value">84</div>
+        <div class="stat-sub"><span class="up">↑ 12%</span> vs last semester</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-label">Registrations</div>
+        <div class="stat-value">3,421</div>
+        <div class="stat-sub"><span class="up">↑ 28%</span> this month</div>
+      </div>
+      <div class="stat-card teal">
+        <div class="stat-label">Active Events</div>
+        <div class="stat-value">14</div>
+        <div class="stat-sub">Open for registration</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-label">Venues Used</div>
+        <div class="stat-value">9</div>
+        <div class="stat-sub"><span class="down">2</span> at capacity</div>
+      </div>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="two-col">
+      <!-- Upcoming events -->
+      <div>
+        <div class="section-hdr">
+          <h2>Upcoming Events</h2>
+          <button class="btn btn-outline" onclick="showPage('events', document.querySelector('.nav-item:nth-child(3)'))">View All</button>
+        </div>
+        <div class="events-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="event-card" onclick="openEventDetail('TechFest 2025')">
+            <div class="event-card-banner tech">
+              <span class="event-card-tag">Technology</span>
+            </div>
+            <div class="event-card-body">
+              <div class="event-card-title">TechFest 2025</div>
+              <div class="event-meta">
+                <div class="meta-pill">📅 Apr 22, 2025</div>
+                <div class="meta-pill">📍 Main Auditorium</div>
+              </div>
+              <div class="event-card-footer">
+                <div class="reg-count"><strong>142</strong> / 200</div>
+                <span class="status-badge status-open">Open</span>
+              </div>
+            </div>
+          </div>
+          <div class="event-card" onclick="openEventDetail('Spring Cultural Night')">
+            <div class="event-card-banner cultural">
+              <span class="event-card-tag">Cultural</span>
+            </div>
+            <div class="event-card-body">
+              <div class="event-card-title">Spring Cultural Night</div>
+              <div class="event-meta">
+                <div class="meta-pill">📅 Apr 26, 2025</div>
+                <div class="meta-pill">📍 Open Amphitheatre</div>
+              </div>
+              <div class="event-card-footer">
+                <div class="reg-count"><strong>298</strong> / 300</div>
+                <span class="status-badge status-soon">Filling</span>
+              </div>
+            </div>
+          </div>
+          <div class="event-card" onclick="openEventDetail('Inter-College Debate')">
+            <div class="event-card-banner arts">
+              <span class="event-card-tag">Academic</span>
+            </div>
+            <div class="event-card-body">
+              <div class="event-card-title">Inter-College Debate</div>
+              <div class="event-meta">
+                <div class="meta-pill">📅 May 3, 2025</div>
+                <div class="meta-pill">📍 Seminar Hall B</div>
+              </div>
+              <div class="event-card-footer">
+                <div class="reg-count"><strong>44</strong> / 80</div>
+                <span class="status-badge status-open">Open</span>
+              </div>
+            </div>
+          </div>
+          <div class="event-card" onclick="openEventDetail('Annual Sports Meet')">
+            <div class="event-card-banner sports">
+              <span class="event-card-tag">Sports</span>
+            </div>
+            <div class="event-card-body">
+              <div class="event-card-title">Annual Sports Meet</div>
+              <div class="event-meta">
+                <div class="meta-pill">📅 May 10, 2025</div>
+                <div class="meta-pill">📍 Sports Ground</div>
+              </div>
+              <div class="event-card-footer">
+                <div class="reg-count"><strong>500</strong> / 500</div>
+                <span class="status-badge status-full">Full</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Events Chart -->
+        <div class="table-card">
+          <div class="table-hdr"><h3>Registration by Category</h3></div>
+          <div style="padding: 20px;">
+            <div class="chart-bar-row">
+              <div class="chart-bar-label">Technology</div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" style="width:78%;background:var(--teal)"></div></div>
+              <div class="chart-bar-val">1,082</div>
+            </div>
+            <div class="chart-bar-row">
+              <div class="chart-bar-label">Cultural</div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" style="width:65%;background:var(--gold)"></div></div>
+              <div class="chart-bar-val">904</div>
+            </div>
+            <div class="chart-bar-row">
+              <div class="chart-bar-label">Sports</div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" style="width:55%;background:var(--accent)"></div></div>
+              <div class="chart-bar-val">764</div>
+            </div>
+            <div class="chart-bar-row">
+              <div class="chart-bar-label">Arts</div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" style="width:35%;background:#7c5cbf"></div></div>
+              <div class="chart-bar-val">487</div>
+            </div>
+            <div class="chart-bar-row">
+              <div class="chart-bar-label">Academic</div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" style="width:28%;background:#1a5a8a"></div></div>
+              <div class="chart-bar-val">389</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Feed -->
+      <div>
+        <div class="section-hdr"><h2>Activity Feed</h2></div>
+        <div class="activity-feed">
+          <div class="table-hdr"><h3 style="font-size:13px;color:var(--muted)">Recent Actions</h3></div>
+          <div class="feed-item">
+            <div class="feed-dot reg">✅</div>
+            <div>
+              <div class="feed-text"><strong>Priya Sharma</strong> registered for TechFest 2025</div>
+              <div class="feed-time">2 min ago</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-dot new">✨</div>
+            <div>
+              <div class="feed-text"><strong>New event</strong> "Photography Workshop" created by Raj Malhotra</div>
+              <div class="feed-time">18 min ago</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-dot upd">📝</div>
+            <div>
+              <div class="feed-text"><strong>Spring Cultural Night</strong> venue updated to Open Amphitheatre</div>
+              <div class="feed-time">1 hr ago</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-dot reg">✅</div>
+            <div>
+              <div class="feed-text"><strong>47 students</strong> registered for Annual Sports Meet</div>
+              <div class="feed-time">3 hr ago</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-dot new">✨</div>
+            <div>
+              <div class="feed-text"><strong>New event</strong> "AI & ML Symposium" submitted for approval</div>
+              <div class="feed-time">Yesterday</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-dot upd">📝</div>
+            <div>
+              <div class="feed-text"><strong>Debate competition</strong> registration deadline extended to May 1</div>
+              <div class="feed-time">Yesterday</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-dot reg">✅</div>
+            <div>
+              <div class="feed-text"><strong>Arjun Nair</strong> registered for Spring Cultural Night</div>
+              <div class="feed-time">2 days ago</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div style="margin-top:20px">
+          <div class="section-hdr"><h2>Quick Actions</h2></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn btn-primary" onclick="openModal('create-event-modal')">+ Create New Event</button>
+            <button class="btn btn-outline" onclick="showPage('registrations', null)">View Registrations</button>
+            <button class="btn btn-outline" onclick="showPage('reports', null)">Generate Report</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ ALL EVENTS PAGE ════════ -->
+  <div class="page content" id="page-events">
+    <div class="section-hdr">
+      <h2 style="font-family:'Playfair Display',serif;font-size:24px">All Events</h2>
+      <button class="btn btn-primary" onclick="openModal('create-event-modal')">+ New Event</button>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterBtns(this)">All</button>
+      <button class="filter-btn" onclick="filterBtns(this)">Technology</button>
+      <button class="filter-btn" onclick="filterBtns(this)">Cultural</button>
+      <button class="filter-btn" onclick="filterBtns(this)">Sports</button>
+      <button class="filter-btn" onclick="filterBtns(this)">Arts</button>
+      <button class="filter-btn" onclick="filterBtns(this)">Academic</button>
+    </div>
+
+    <div class="events-grid">
+      <div class="event-card" onclick="openEventDetail('TechFest 2025')">
+        <div class="event-card-banner tech"><span class="event-card-tag">Technology</span></div>
+        <div class="event-card-body">
+          <div class="event-card-title">TechFest 2025</div>
+          <div class="event-meta">
+            <div class="meta-pill">📅 Apr 22</div>
+            <div class="meta-pill">📍 Main Auditorium</div>
+            <div class="meta-pill">⏱ 9 AM – 6 PM</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="reg-count"><strong>142</strong> / 200 registered</div>
+            <span class="status-badge status-open">Open</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card" onclick="openEventDetail('Spring Cultural Night')">
+        <div class="event-card-banner cultural"><span class="event-card-tag">Cultural</span></div>
+        <div class="event-card-body">
+          <div class="event-card-title">Spring Cultural Night</div>
+          <div class="event-meta">
+            <div class="meta-pill">📅 Apr 26</div>
+            <div class="meta-pill">📍 Amphitheatre</div>
+            <div class="meta-pill">⏱ 6 PM – 10 PM</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="reg-count"><strong>298</strong> / 300 registered</div>
+            <span class="status-badge status-soon">Filling</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card" onclick="openEventDetail('Annual Sports Meet')">
+        <div class="event-card-banner sports"><span class="event-card-tag">Sports</span></div>
+        <div class="event-card-body">
+          <div class="event-card-title">Annual Sports Meet</div>
+          <div class="event-meta">
+            <div class="meta-pill">📅 May 10</div>
+            <div class="meta-pill">📍 Sports Ground</div>
+            <div class="meta-pill">⏱ All Day</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="reg-count"><strong>500</strong> / 500 registered</div>
+            <span class="status-badge status-full">Full</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card" onclick="openEventDetail('Photography Workshop')">
+        <div class="event-card-banner arts"><span class="event-card-tag">Arts</span></div>
+        <div class="event-card-body">
+          <div class="event-card-title">Photography Workshop</div>
+          <div class="event-meta">
+            <div class="meta-pill">📅 May 5</div>
+            <div class="meta-pill">📍 Arts Studio</div>
+            <div class="meta-pill">⏱ 2 PM – 5 PM</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="reg-count"><strong>18</strong> / 40 registered</div>
+            <span class="status-badge status-open">Open</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card" onclick="openEventDetail('Inter-College Debate')">
+        <div class="event-card-banner arts"><span class="event-card-tag">Academic</span></div>
+        <div class="event-card-body">
+          <div class="event-card-title">Inter-College Debate</div>
+          <div class="event-meta">
+            <div class="meta-pill">📅 May 3</div>
+            <div class="meta-pill">📍 Seminar Hall B</div>
+            <div class="meta-pill">⏱ 10 AM – 4 PM</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="reg-count"><strong>44</strong> / 80 registered</div>
+            <span class="status-badge status-open">Open</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card" onclick="openEventDetail('AI & ML Symposium')">
+        <div class="event-card-banner tech"><span class="event-card-tag">Technology</span></div>
+        <div class="event-card-body">
+          <div class="event-card-title">AI & ML Symposium</div>
+          <div class="event-meta">
+            <div class="meta-pill">📅 May 20</div>
+            <div class="meta-pill">📍 Conference Hall</div>
+            <div class="meta-pill">⏱ 10 AM – 5 PM</div>
+          </div>
+          <div class="event-card-footer">
+            <div class="reg-count"><strong>0</strong> / 150 registered</div>
+            <span class="status-badge status-open">Open</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ CALENDAR PAGE ════════ -->
+  <div class="page content" id="page-calendar">
+    <div class="section-hdr">
+      <h2 style="font-family:'Playfair Display',serif;font-size:24px">📅 April 2025</h2>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-outline">← Prev</button>
+        <button class="btn btn-outline">Next →</button>
+      </div>
+    </div>
+    <div class="calendar-grid">
+      <div class="cal-hdr-day">Sun</div><div class="cal-hdr-day">Mon</div><div class="cal-hdr-day">Tue</div>
+      <div class="cal-hdr-day">Wed</div><div class="cal-hdr-day">Thu</div><div class="cal-hdr-day">Fri</div><div class="cal-hdr-day">Sat</div>
+
+      <!-- Row 1 -->
+      <div class="cal-cell other-month"><div class="cal-date">30</div></div>
+      <div class="cal-cell"><div class="cal-date">1</div></div>
+      <div class="cal-cell"><div class="cal-date">2</div></div>
+      <div class="cal-cell"><div class="cal-date">3</div></div>
+      <div class="cal-cell"><div class="cal-date">4</div></div>
+      <div class="cal-cell"><div class="cal-date">5</div></div>
+      <div class="cal-cell"><div class="cal-date">6</div></div>
+      <!-- Row 2 -->
+      <div class="cal-cell"><div class="cal-date">7</div></div>
+      <div class="cal-cell"><div class="cal-date">8</div></div>
+      <div class="cal-cell"><div class="cal-date">9</div></div>
+      <div class="cal-cell"><div class="cal-date">10</div></div>
+      <div class="cal-cell"><div class="cal-date">11</div></div>
+      <div class="cal-cell"><div class="cal-date">12</div></div>
+      <div class="cal-cell"><div class="cal-date">13</div></div>
+      <!-- Row 3 -->
+      <div class="cal-cell"><div class="cal-date">14</div></div>
+      <div class="cal-cell"><div class="cal-date">15</div></div>
+      <div class="cal-cell"><div class="cal-date">16</div></div>
+      <div class="cal-cell today"><div class="cal-date">17</div></div>
+      <div class="cal-cell"><div class="cal-date">18</div></div>
+      <div class="cal-cell"><div class="cal-date">19</div></div>
+      <div class="cal-cell"><div class="cal-date">20</div></div>
+      <!-- Row 4 -->
+      <div class="cal-cell"><div class="cal-date">21</div></div>
+      <div class="cal-cell">
+        <div class="cal-date">22</div>
+        <div class="cal-event-dot dot-tech">TechFest 2025</div>
+      </div>
+      <div class="cal-cell"><div class="cal-date">23</div></div>
+      <div class="cal-cell"><div class="cal-date">24</div></div>
+      <div class="cal-cell"><div class="cal-date">25</div></div>
+      <div class="cal-cell">
+        <div class="cal-date">26</div>
+        <div class="cal-event-dot dot-cultural">Spring Cultural</div>
+      </div>
+      <div class="cal-cell"><div class="cal-date">27</div></div>
+      <!-- Row 5 -->
+      <div class="cal-cell"><div class="cal-date">28</div></div>
+      <div class="cal-cell"><div class="cal-date">29</div></div>
+      <div class="cal-cell"><div class="cal-date">30</div></div>
+      <div class="cal-cell other-month"><div class="cal-date">1</div></div>
+      <div class="cal-cell other-month">
+        <div class="cal-date">2</div>
+      </div>
+      <div class="cal-cell other-month">
+        <div class="cal-date">3</div>
+        <div class="cal-event-dot dot-arts">Debate</div>
+      </div>
+      <div class="cal-cell other-month"><div class="cal-date">4</div></div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#e5f3ef;display:inline-block"></span>Technology</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#fff8e6;display:inline-block"></span>Cultural</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#ede8f7;display:inline-block"></span>Arts / Academic</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)"><span style="width:10px;height:10px;border-radius:2px;background:#fdecea;display:inline-block"></span>Sports</div>
+    </div>
+  </div>
+
+  <!-- ════════ CREATE EVENT PAGE ════════ -->
+  <div class="page content" id="page-create">
+    <div class="section-hdr">
+      <h2 style="font-family:'Playfair Display',serif;font-size:24px">Create New Event</h2>
+    </div>
+    <div style="max-width:720px">
+      <div class="table-card" style="border-radius:14px;overflow:visible">
+        <div class="table-hdr" style="padding:20px 24px"><h3>Event Details</h3></div>
+        <div style="padding:24px">
+          <div class="form-grid">
+            <div class="form-group form-full">
+              <label>Event Name</label>
+              <input type="text" placeholder="e.g. Annual Science Exhibition 2025" id="ev-name">
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="ev-cat">
+                <option>Technology</option>
+                <option>Cultural</option>
+                <option>Sports</option>
+                <option>Arts</option>
+                <option>Academic</option>
+                <option>Social</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Venue</label>
+              <select id="ev-venue">
+                <option>Main Auditorium</option>
+                <option>Open Amphitheatre</option>
+                <option>Seminar Hall A</option>
+                <option>Seminar Hall B</option>
+                <option>Sports Ground</option>
+                <option>Conference Hall</option>
+                <option>Arts Studio</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="ev-date" value="2025-05-15">
+            </div>
+            <div class="form-group">
+              <label>Start Time</label>
+              <input type="time" id="ev-start" value="10:00">
+            </div>
+            <div class="form-group">
+              <label>End Time</label>
+              <input type="time" id="ev-end" value="17:00">
+            </div>
+            <div class="form-group">
+              <label>Max Capacity</label>
+              <input type="number" placeholder="e.g. 200" id="ev-cap" value="100">
+            </div>
+            <div class="form-group">
+              <label>Organizer</label>
+              <input type="text" placeholder="Club / Department name" id="ev-org">
+            </div>
+            <div class="form-group form-full">
+              <label>Description</label>
+              <textarea id="ev-desc" placeholder="Describe the event, agenda, guest speakers…"></textarea>
+            </div>
+            <div class="form-group form-full">
+              <label>Registration Deadline</label>
+              <input type="date" id="ev-deadline" value="2025-05-10">
+            </div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:10px">
+            <button class="btn btn-primary" onclick="submitEvent()">Publish Event</button>
+            <button class="btn btn-outline" onclick="showToast('Draft saved!')">Save Draft</button>
+            <button class="btn btn-outline" onclick="showPage('events', null)">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ REGISTRATIONS PAGE ════════ -->
+  <div class="page content" id="page-registrations">
+    <div class="section-hdr">
+      <h2 style="font-family:'Playfair Display',serif;font-size:24px">Registrations</h2>
+      <button class="btn btn-outline">Export CSV</button>
+    </div>
+
+    <div class="table-card">
+      <div class="table-hdr">
+        <h3>All Registrations</h3>
+        <div style="font-size:13px;color:var(--muted)">3,421 total</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Roll No.</th>
+            <th>Event</th>
+            <th>Date Registered</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar-sm" style="background:#1a6b5a">PS</div><span class="td-name">Priya Sharma</span></div></td>
+            <td>VU22CS041</td>
+            <td>TechFest 2025</td>
+            <td>Apr 15, 2025</td>
+            <td><span class="status-badge status-open">Confirmed</span></td>
+            <td><button class="btn btn-outline" style="padding:4px 10px;font-size:11px" onclick="showToast('Email sent!')">Email</button></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar-sm" style="background:#7c5cbf">AN</div><span class="td-name">Arjun Nair</span></div></td>
+            <td>VU22ME019</td>
+            <td>Spring Cultural Night</td>
+            <td>Apr 14, 2025</td>
+            <td><span class="status-badge status-open">Confirmed</span></td>
+            <td><button class="btn btn-outline" style="padding:4px 10px;font-size:11px" onclick="showToast('Email sent!')">Email</button></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar-sm" style="background:#c8471d">RK</div><span class="td-name">Riya Kapoor</span></div></td>
+            <td>VU23EC008</td>
+            <td>Annual Sports Meet</td>
+            <td>Apr 12, 2025</td>
+            <td><span class="status-badge status-full">Waitlisted</span></td>
+            <td><button class="btn btn-outline" style="padding:4px 10px;font-size:11px" onclick="showToast('Email sent!')">Email</button></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar-sm" style="background:#d4a017">SM</div><span class="td-name">Sahil Mehta</span></div></td>
+            <td>VU21CS077</td>
+            <td>Inter-College Debate</td>
+            <td>Apr 11, 2025</td>
+            <td><span class="status-badge status-open">Confirmed</span></td>
+            <td><button class="btn btn-outline" style="padding:4px 10px;font-size:11px" onclick="showToast('Email sent!')">Email</button></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar-sm" style="background:#1a5a8a">AT</div><span class="td-name">Aisha Thakur</span></div></td>
+            <td>VU23BA003</td>
+            <td>Photography Workshop</td>
+            <td>Apr 10, 2025</td>
+            <td><span class="status-badge status-open">Confirmed</span></td>
+            <td><button class="btn btn-outline" style="padding:4px 10px;font-size:11px" onclick="showToast('Email sent!')">Email</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ════════ VENUES PAGE ════════ -->
+  <div class="page content" id="page-venues">
+    <div class="section-hdr">
+      <h2 style="font-family:'Playfair Display',serif;font-size:24px">Campus Venues</h2>
+      <button class="btn btn-primary" onclick="showToast('Feature: Add Venue (coming soon)')">+ Add Venue</button>
+    </div>
+    <div class="table-card">
+      <div class="table-hdr"><h3>All Venues</h3></div>
+      <table>
+        <thead>
+          <tr><th>Venue Name</th><th>Capacity</th><th>Type</th><th>Booked Dates</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-name">Main Auditorium</td>
+            <td>800</td>
+            <td>Indoor</td>
+            <td>Apr 22, May 20</td>
+            <td><span class="status-badge status-open">Available</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">Open Amphitheatre</td>
+            <td>1200</td>
+            <td>Outdoor</td>
+            <td>Apr 26</td>
+            <td><span class="status-badge status-open">Available</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">Sports Ground</td>
+            <td>2000</td>
+            <td>Outdoor</td>
+            <td>May 10, 11, 12</td>
+            <td><span class="status-badge status-full">Booked</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">Seminar Hall A</td>
+            <td>150</td>
+            <td>Indoor</td>
+            <td>—</td>
+            <td><span class="status-badge status-open">Available</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">Seminar Hall B</td>
+            <td>120</td>
+            <td>Indoor</td>
+            <td>May 3</td>
+            <td><span class="status-badge status-open">Available</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">Conference Hall</td>
+            <td>200</td>
+            <td>Indoor</td>
+            <td>May 20</td>
+            <td><span class="status-badge status-open">Available</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">Arts Studio</td>
+            <td>50</td>
+            <td>Indoor</td>
+            <td>May 5</td>
+            <td><span class="status-badge status-soon">Maintenance</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ════════ USERS PAGE ════════ -->
+  <div class="page content" id="page-users">
+    <div class="section-hdr">
+      <h2 style="font-family:'Playfair Display',serif;font-size:24px">Users & Roles</h2>
+      <button class="btn btn-primary" onclick="showToast('Invite sent!')">Invite User</button>
+    </div>
+    <div class="table-card">
+      <div class="table-hdr"><h3>All Users</h3></div>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Department</th><th>Role</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar-sm" style="background:var(--ink)">AU</div><span class="td-name">Admin User</span></div></td>
+            <td>admin@vidyarthi.edu</td>
+            <td>Administration</td>
+            <td><span class="chip chip-admin">Admin</span></td>
+            <td><span class="status-badge status-open">Active</span></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar-sm" style="background:var(--teal)">RM</div><span class="td-name">Raj Malhotra</span></div></td>
+            <td>r.malhotra@vidyarthi.edu</td>
+            <td>Computer Science</td>
+            <td><span class="chip chip-org">Organizer</span></td>
+            <td><span class="status-badge status-open">Active</span></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar-sm" style="background:#7c5cbf">DG</div><span class="td-name">Deepa Gupta</span></div></td>
+            <td>d.gupta@vidyarthi.edu</td>
+            <td>Arts & Culture Club</td>
+            <td><span class="chip chip-org">Organizer</span></td>
+            <td><span class="status-badge status-open">Active</span></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar-sm" style="background:var(--accent)">PS</div><span class="td-name">Priya Sharma</span></div></td>
+            <td>priya.s@vidyarthi.edu</td>
+            <td>Computer Science</td>
+            <td><span class="chip chip-student">Student</span></td>
+            <td><span class="status-badge status-open">Active</span></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px"><div class="user-avatar-sm" style="background:var(--gold)">AN</div><span class="td-name">Arjun Nair</span></div></td>
+            <td>arjun.n@vidyarthi.edu</td>
+            <td>Mechanical Eng.</td>
+            <td><span class="chip chip-student">Student</span></td>
+            <td><span class="status-badge status-open">Active</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ════════ REPORTS PAGE ════════ -->
+  <div class="page content" id="page-reports">
+    <div class="section-hdr">
+      <h2 style="font-family:'Playfair Display',serif;font-size:24px">Reports & Analytics</h2>
+      <button class="btn btn-outline" onclick="showToast('Report exported!')">Export PDF</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card red">
+        <div class="stat-label">Events This Semester</div>
+        <div class="stat-value">84</div>
+        <div class="stat-sub">vs 71 last semester</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-label">Total Registrations</div>
+        <div class="stat-value">3,421</div>
+        <div class="stat-sub">Avg 40.7 per event</div>
+      </div>
+      <div class="stat-card teal">
+        <div class="stat-label">Venue Utilization</div>
+        <div class="stat-value">67%</div>
+        <div class="stat-sub">Across 9 venues</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-label">Student Participation</div>
+        <div class="stat-value">1,847</div>
+        <div class="stat-sub">Unique students</div>
+      </div>
+    </div>
+    <div class="table-card">
+      <div class="table-hdr"><h3>Top Events by Registration</h3></div>
+      <div style="padding:20px 24px">
+        <div class="chart-bar-row">
+          <div class="chart-bar-label">Sports Meet</div>
+          <div class="chart-bar-track"><div class="chart-bar-fill" style="width:100%;background:var(--accent)"></div></div>
+          <div class="chart-bar-val">500</div>
+        </div>
+        <div class="chart-bar-row">
+          <div class="chart-bar-label">Spring Cultural</div>
+          <div class="chart-bar-track"><div class="chart-bar-fill" style="width:60%;background:var(--gold)"></div></div>
+          <div class="chart-bar-val">298</div>
+        </div>
+        <div class="chart-bar-row">
+          <div class="chart-bar-label">TechFest 2025</div>
+          <div class="chart-bar-track"><div class="chart-bar-fill" style="width:28%;background:var(--teal)"></div></div>
+          <div class="chart-bar-val">142</div>
+        </div>
+        <div class="chart-bar-row">
+          <div class="chart-bar-label">Debate</div>
+          <div class="chart-bar-track"><div class="chart-bar-fill" style="width:9%;background:#7c5cbf)"></div></div>
+          <div class="chart-bar-val">44</div>
+        </div>
+        <div class="chart-bar-row">
+          <div class="chart-bar-label">Photography</div>
+          <div class="chart-bar-track"><div class="chart-bar-fill" style="width:4%;background:#1a5a8a"></div></div>
+          <div class="chart-bar-val">18</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ SETTINGS PAGE ════════ -->
+  <div class="page content" id="page-settings">
+    <div class="section-hdr">
+      <h2 style="font-family:'Playfair Display',serif;font-size:24px">Settings</h2>
+    </div>
+    <div style="max-width:600px">
+      <div class="table-card" style="margin-bottom:20px">
+        <div class="table-hdr"><h3>Institute Information</h3></div>
+        <div style="padding:20px 24px">
+          <div class="form-grid">
+            <div class="form-group form-full">
+              <label>Institute Name</label>
+              <input type="text" value="Vidyarthi University">
+            </div>
+            <div class="form-group">
+              <label>Academic Year</label>
+              <input type="text" value="2024–2025">
+            </div>
+            <div class="form-group">
+              <label>Current Semester</label>
+              <select><option>Even Semester</option><option>Odd Semester</option></select>
+            </div>
+          </div>
+          <div style="margin-top:16px">
+            <button class="btn btn-primary" onclick="showToast('Settings saved!')">Save Changes</button>
+          </div>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-hdr"><h3>Notification Preferences</h3></div>
+        <div style="padding:20px 24px;display:flex;flex-direction:column;gap:12px">
+          <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer">
+            <input type="checkbox" checked style="width:16px;height:16px;accent-color:var(--accent)"> Email on new registration
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer">
+            <input type="checkbox" checked style="width:16px;height:16px;accent-color:var(--accent)"> Email on event approval
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer">
+            <input type="checkbox" style="width:16px;height:16px;accent-color:var(--accent)"> SMS alerts for full events
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer">
+            <input type="checkbox" checked style="width:16px;height:16px;accent-color:var(--accent)"> Weekly summary report
+          </label>
+          <div style="margin-top:8px">
+            <button class="btn btn-primary" onclick="showToast('Preferences saved!')">Save Preferences</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ════════ MODALS ════════ -->
+
+<!-- Create Event Modal (quick) -->
+<div class="modal-overlay" id="create-event-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h2>Quick Create Event</h2>
+      <button class="modal-close" onclick="closeModal('create-event-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group form-full">
+          <label>Event Name</label>
+          <input type="text" placeholder="Event title" id="qev-name">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select><option>Technology</option><option>Cultural</option><option>Sports</option><option>Arts</option><option>Academic</option></select>
+        </div>
+        <div class="form-group">
+          <label>Venue</label>
+          <select><option>Main Auditorium</option><option>Amphitheatre</option><option>Seminar Hall A</option><option>Sports Ground</option></select>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Capacity</label>
+          <input type="number" placeholder="Max attendees">
+        </div>
+        <div class="form-group form-full">
+          <label>Description</label>
+          <textarea placeholder="Brief description…"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('create-event-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('create-event-modal');showToast('Event created successfully!')">Create Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- Event Detail Modal -->
+<div class="modal-overlay" id="event-detail-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h2 id="detail-title">Event Detail</h2>
+      <button class="modal-close" onclick="closeModal('event-detail-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--warm);border-radius:10px;padding:16px;margin-bottom:16px">
+        <div class="event-meta" style="margin:0">
+          <div class="meta-pill">📅 <span id="detail-date">Apr 22, 2025</span></div>
+          <div class="meta-pill">📍 <span id="detail-venue">Main Auditorium</span></div>
+          <div class="meta-pill">⏱ <span id="detail-time">9 AM – 6 PM</span></div>
+        </div>
+      </div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px" id="detail-desc">
+        Join us for the biggest technology festival of the semester! TechFest 2025 features workshops, hackathons, guest speakers from leading tech companies, and project exhibitions from students across all departments.
+      </p>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:13px;font-weight:500">Registration Progress</span>
+        <span style="font-size:13px;color:var(--muted)" id="detail-reg">142 / 200</span>
+      </div>
+      <div style="height:6px;background:var(--warm);border-radius:3px;overflow:hidden;margin-bottom:20px">
+        <div id="detail-prog-fill" style="height:100%;border-radius:3px;background:var(--teal);width:71%"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('event-detail-modal')">Close</button>
+      <button class="btn btn-outline" onclick="closeModal('event-detail-modal');showToast('Event editing...');showPage(\'create\',null)">Edit Event</button>
+      <button class="btn btn-primary" onclick="closeModal('event-detail-modal');showToast('Registration link copied!')">Copy Reg. Link</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
